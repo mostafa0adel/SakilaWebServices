@@ -3,6 +3,7 @@ package gov.iti.jets.service;
 import gov.iti.jets.dao.StoreDao;
 import gov.iti.jets.dto.Dtos;
 import gov.iti.jets.mapper.EntityMapper;
+import lombok.Getter;
 
 import java.util.List;
 import java.util.Optional;
@@ -11,7 +12,8 @@ public class StoreService implements CrudService<Dtos.StoreDto, Integer> {
 
     private final StoreDao dao;
     private final EntityMapper mapper;
-
+    @Getter
+    private static final StoreService instance = new StoreService();
     public StoreService() {
         this.dao = new StoreDao();
         this.mapper = new EntityMapper();
@@ -23,8 +25,10 @@ public class StoreService implements CrudService<Dtos.StoreDto, Integer> {
     }
 
     @Override
-    public Dtos.StoreDto update(Integer id, Dtos.StoreDto dto) {
-        dto.setId(id);
+    public Dtos.StoreDto update(Dtos.StoreDto dto) {
+        if (dto.getId() == null || dao.findById(dto.getId()).isEmpty() ) {
+            return null;
+        }
         return mapper.toDto(dao.update(dto));
     }
 

@@ -66,7 +66,7 @@ public class FilmActorDao {
     private Actor findActor(EntityManager em, Integer id) {
         Actor actor = em.find(Actor.class, id);
         if (actor == null) {
-            throw new BadRequestException("Actor with id " + id + " not found");
+            throw new BadRequestException("ActorResource with id " + id + " not found");
         }
         return actor;
     }

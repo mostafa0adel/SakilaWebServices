@@ -3,6 +3,7 @@ package gov.iti.jets.service;
 import gov.iti.jets.dao.InventoryDao;
 import gov.iti.jets.dto.Dtos;
 import gov.iti.jets.mapper.EntityMapper;
+import lombok.Getter;
 
 import java.util.List;
 import java.util.Optional;
@@ -11,6 +12,8 @@ public class InventoryService implements CrudService<Dtos.InventoryDto, Integer>
 
     private final InventoryDao dao;
     private final EntityMapper mapper;
+    @Getter
+    private static final InventoryService instance = new InventoryService();
 
     public InventoryService() {
         this.dao = new InventoryDao();
@@ -23,8 +26,10 @@ public class InventoryService implements CrudService<Dtos.InventoryDto, Integer>
     }
 
     @Override
-    public Dtos.InventoryDto update(Integer id, Dtos.InventoryDto dto) {
-        dto.setId(id);
+    public Dtos.InventoryDto update(Dtos.InventoryDto dto) {
+        if (dto.getId() == null || dao.findById(dto.getId()).isEmpty() ) {
+            return null;
+        }
         return mapper.toDto(dao.update(dto));
     }
 

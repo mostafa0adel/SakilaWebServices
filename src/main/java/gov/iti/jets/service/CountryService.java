@@ -3,6 +3,7 @@ package gov.iti.jets.service;
 import gov.iti.jets.dao.CountryDao;
 import gov.iti.jets.dto.Dtos;
 import gov.iti.jets.mapper.EntityMapper;
+import lombok.Getter;
 
 import java.util.List;
 import java.util.Optional;
@@ -11,6 +12,8 @@ public class CountryService implements CrudService<Dtos.CountryDto, Integer> {
 
     private final CountryDao dao;
     private final EntityMapper mapper;
+    @Getter
+    private static final CountryService instance = new CountryService();
 
     public CountryService() {
         this.dao = new CountryDao();
@@ -23,8 +26,10 @@ public class CountryService implements CrudService<Dtos.CountryDto, Integer> {
     }
 
     @Override
-    public Dtos.CountryDto update(Integer id, Dtos.CountryDto dto) {
-        dto.setId(id);
+    public Dtos.CountryDto update(Dtos.CountryDto dto) {
+        if (dto.getId() == null || dao.findById(dto.getId()).isEmpty() ) {
+            return null;
+        }
         return mapper.toDto(dao.update(dto));
     }
 
@@ -45,5 +50,9 @@ public class CountryService implements CrudService<Dtos.CountryDto, Integer> {
         }
         dao.deleteById(id);
         return true;
+    }
+
+    public List<Dtos.CountryDto> findByName(String name) {
+        return dao.findByName(name).stream().map(mapper::toDto).toList();
     }
 }

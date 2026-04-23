@@ -12,6 +12,7 @@ public class CountryDao {
     public Country save(Dtos.CountryDto dto) {
         return JpaUtil.executeInTransaction(em -> {
             Country entity = toEntity(dto);
+            entity.setId(null);
             em.persist(entity);
             return entity;
         });
@@ -42,6 +43,14 @@ public class CountryDao {
     public List<Country> findAll() {
         return JpaUtil.execute(em ->
                 em.createQuery("select e from Country e", Country.class)
+                        .getResultList()
+        );
+    }
+
+    public List<Country> findByName(String name) {
+        return JpaUtil.execute(em ->
+                em.createQuery("select e from Country e where lower(e.name) = lower(:name)", Country.class)
+                        .setParameter("name", name)
                         .getResultList()
         );
     }

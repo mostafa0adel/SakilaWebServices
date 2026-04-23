@@ -3,6 +3,9 @@ package gov.iti.jets.dao;
 import gov.iti.jets.dto.Dtos;
 import gov.iti.jets.model.Address;
 import gov.iti.jets.model.City;
+import gov.iti.jets.model.Customer;
+import gov.iti.jets.model.Staff;
+import gov.iti.jets.model.Store;
 import gov.iti.jets.util.JpaUtil;
 import jakarta.ws.rs.BadRequestException;
 import org.locationtech.jts.geom.Point;
@@ -17,6 +20,7 @@ public class AddressDao {
     public Address save(Dtos.AddressDto addressdto) {
         return JpaUtil.executeInTransaction(em -> {
             Address entity = toEntity(addressdto);
+            entity.setId(null);
             City city = em.find(City.class, addressdto.getCityId());
             if (city == null) {
                 throw new BadRequestException("City with id " + addressdto.getCityId() + " not found");
@@ -86,6 +90,27 @@ public class AddressDao {
         } catch (ParseException ex) {
             throw new BadRequestException("Invalid WKT point value: " + value, ex);
         }
+    }
+    public List<Store> getStoreByAddress(Integer id) {
+        return JpaUtil.execute(em ->
+                em.createQuery("select e from Store e where e.address.id = :id", Store.class)
+                        .setParameter("id", id)
+                        .getResultList()
+        );
+    }
+    public List<Staff> getStaffByAddress(Integer id) {
+        return JpaUtil.execute(em ->
+                em.createQuery("select e from Staff e where e.address.id = :id", Staff.class)
+                        .setParameter("id", id)
+                        .getResultList()
+        );
+    }
+    public List<Customer> getCustomerByAddress(Integer id) {
+        return JpaUtil.execute(em ->
+                em.createQuery("select e from Customer e where e.address.id = :id", Customer.class)
+                        .setParameter("id", id)
+                        .getResultList()
+        );
     }
 
 }

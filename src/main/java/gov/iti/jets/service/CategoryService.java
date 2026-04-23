@@ -3,7 +3,7 @@ package gov.iti.jets.service;
 import gov.iti.jets.dao.CategoryDao;
 import gov.iti.jets.dto.Dtos;
 import gov.iti.jets.mapper.EntityMapper;
-import gov.iti.jets.model.Category;
+import lombok.Getter;
 
 import java.util.List;
 import java.util.Optional;
@@ -12,6 +12,8 @@ public class CategoryService implements CrudService<Dtos.CategoryDto, Integer> {
 
     private final CategoryDao dao;
     private final EntityMapper mapper;
+    @Getter
+    private static final CategoryService instance = new CategoryService();
 
     public CategoryService() {
         this.dao = new CategoryDao();
@@ -24,8 +26,10 @@ public class CategoryService implements CrudService<Dtos.CategoryDto, Integer> {
     }
 
     @Override
-    public Dtos.CategoryDto update(Integer id, Dtos.CategoryDto dto) {
-        dto.setId(id);
+    public Dtos.CategoryDto update(Dtos.CategoryDto dto) {
+        if (dto.getId() == null || dao.findById(dto.getId()).isEmpty() ) {
+            return null;
+        }
         return mapper.toDto(dao.update(dto));
     }
 
@@ -46,6 +50,12 @@ public class CategoryService implements CrudService<Dtos.CategoryDto, Integer> {
         }
         dao.deleteById(id);
         return true;
+    }
+    public List<Dtos.CategoryDto> searchByName(String name) {
+        return dao.searchByName(name).stream().map(mapper::toDto).toList();
+    }
+    public List<Dtos.FilmDto> getFilmsByCategoryId(Integer categoryId) {
+        return dao.getFilmsByCategoryId(categoryId).stream().map(mapper::toDto).toList();
     }
 
 

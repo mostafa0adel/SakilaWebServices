@@ -16,6 +16,7 @@ public class StaffDao {
     public Staff save(Dtos.StaffDto dto) {
         return JpaUtil.executeInTransaction(em -> {
             Staff entity = toEntity(dto);
+            entity.setId(null);
             entity.setAddress(findAddress(em, dto.getAddressId()));
             entity.setStore(findStore(em, dto.getStoreId()));
             em.persist(entity);
@@ -83,5 +84,39 @@ public class StaffDao {
             throw new BadRequestException("Store with id " + id + " not found");
         }
         return store;
+    }
+
+    public List<Staff> findByName(String name) {
+        return JpaUtil.execute(em ->
+                em.createQuery("select s from Staff s where s.firstName like :name or s.lastName like :name", Staff.class)
+                        .setParameter("name", "%" + name + "%")
+                        .getResultList()
+        );
+    }
+
+    public Address getAddressByStaffId(Integer id) {
+        return JpaUtil.execute(em -> {
+            Staff staff = em.find(Staff.class, id);
+            if (staff == null) {
+                throw new BadRequestException("Staff with id " + id + " not found");
+            }
+            return staff.getAddress();
+        });
+    }
+
+    public long getActiveStaffCount() {
+        return JpaUtil.execute(em ->
+                em.createQuery("select count(s) from Staff s where s.active = true", Long.class)
+                        .getSingleResult()
+        );
+    }
+
+    public long getInactiveStaffCount() {
+        return JpaUtil.execute(em ->
+                em.createQuery("select count(s) from Staff s where s.active = false", Long.class)
+                        .getSingleResult()
+        );
+
+
     }
 }

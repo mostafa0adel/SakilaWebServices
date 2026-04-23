@@ -17,6 +17,7 @@ public class PaymentDao {
     public Payment save(Dtos.PaymentDto dto) {
         return JpaUtil.executeInTransaction(em -> {
             Payment entity = toEntity(dto);
+            entity.setId(null);
             entity.setCustomer(findCustomer(em, dto.getCustomerId()));
             entity.setStaff(findStaff(em, dto.getStaffId()));
             entity.setRental(findOptionalRental(em, dto.getRentalId()));

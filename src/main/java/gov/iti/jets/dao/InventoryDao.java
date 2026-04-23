@@ -16,6 +16,7 @@ public class InventoryDao {
     public Inventory save(Dtos.InventoryDto dto) {
         return JpaUtil.executeInTransaction(em -> {
             Inventory entity = toEntity(dto);
+            entity.setId(null);
             entity.setFilm(findFilm(em, dto.getFilmId()));
             entity.setStore(findStore(em, dto.getStoreId()));
             em.persist(entity);

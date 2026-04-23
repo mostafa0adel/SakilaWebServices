@@ -12,6 +12,7 @@ public class LanguageDao {
     public Language save(Dtos.LanguageDto dto) {
         return JpaUtil.executeInTransaction(em -> {
             Language entity = toEntity(dto);
+            entity.setId(null);
             em.persist(entity);
             return entity;
         });

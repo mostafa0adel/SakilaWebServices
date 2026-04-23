@@ -3,6 +3,7 @@ package gov.iti.jets.service;
 import gov.iti.jets.dao.StaffDao;
 import gov.iti.jets.dto.Dtos;
 import gov.iti.jets.mapper.EntityMapper;
+import lombok.Getter;
 
 import java.util.List;
 import java.util.Optional;
@@ -11,6 +12,8 @@ public class StaffService implements CrudService<Dtos.StaffDto, Integer> {
 
     private final StaffDao dao;
     private final EntityMapper mapper;
+    @Getter
+    private static final StaffService instance = new StaffService();
 
     public StaffService() {
         this.dao = new StaffDao();
@@ -23,8 +26,10 @@ public class StaffService implements CrudService<Dtos.StaffDto, Integer> {
     }
 
     @Override
-    public Dtos.StaffDto update(Integer id, Dtos.StaffDto dto) {
-        dto.setId(id);
+    public Dtos.StaffDto update(Dtos.StaffDto dto) {
+        if (dto.getId() == null || dao.findById(dto.getId()).isEmpty() ) {
+            return null;
+        }
         return mapper.toDto(dao.update(dto));
     }
 
@@ -46,4 +51,18 @@ public class StaffService implements CrudService<Dtos.StaffDto, Integer> {
         dao.deleteById(id);
         return true;
     }
+    public List<Dtos.StaffDto> getStaffByName(String name) {
+        return dao.findByName(name).stream().map(mapper::toDto).toList();
+    }
+    public Dtos.AddressDto getStaffAddress(int id) {
+        return mapper.toDto(dao.getAddressByStaffId(id));
+    }
+    public long getActiveStaffCount() {
+        return dao.getActiveStaffCount();
+    }
+    public long getInactiveStaffCount() {
+        return dao.getInactiveStaffCount();
+    }
+
+
 }

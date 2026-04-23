@@ -24,9 +24,9 @@ public class FilmCategoryService implements CrudService<Dtos.FilmCategoryDto, Fi
     }
 
     @Override
-    public Dtos.FilmCategoryDto update(FilmCategoryId id, Dtos.FilmCategoryDto dto) {
-        dto.setFilmId(id.getFilmId());
-        dto.setCategoryId(id.getCategoryId());
+    public Dtos.FilmCategoryDto update(Dtos.FilmCategoryDto dto) {
+//        dto.setFilmId(id.getFilmId());
+//        dto.setCategoryId(id.getCategoryId());
         return mapper.toDto(dao.update(dto));
     }
 

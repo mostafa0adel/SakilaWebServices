@@ -1,9 +1,7 @@
 package gov.iti.jets.dao;
 
 import gov.iti.jets.dto.Dtos;
-import gov.iti.jets.model.Film;
-import gov.iti.jets.model.FilmText;
-import gov.iti.jets.model.Language;
+import gov.iti.jets.model.*;
 import gov.iti.jets.util.JpaUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.ws.rs.BadRequestException;
@@ -16,6 +14,7 @@ public class FilmDao {
     public Film save(Dtos.FilmDto dto) {
         return JpaUtil.executeInTransaction(em -> {
             Film entity = toEntity(dto);
+            entity.setId(null);
             entity.setLanguage(findRequiredLanguage(em, dto.getLanguageId()));
             entity.setOriginalLanguage(findOptionalLanguage(em, dto.getOriginalLanguageId()));
 
@@ -104,4 +103,30 @@ public class FilmDao {
         }
         return language;
     }
+    public List<Actor> findActors(Integer filmId) {
+        String query = "select a from Actor a join FilmActor fa where fa.film.id = :filmId and fa.actor.id = a.id";
+        return JpaUtil.execute(em ->
+                em.createQuery(query, Actor.class)
+                        .setParameter("filmId", filmId)
+                        .getResultList()
+        );
+    }
+    public List<Store> findStores(Integer filmId) {
+        String query = "from Store s join Inventory i where i.film.id = :filmId";
+        return JpaUtil.execute(em ->
+                em.createQuery(query, Store.class)
+                        .setParameter("filmId", filmId)
+                        .getResultList()
+        );
+    }
+    public Language getLanguage(Integer filmId) {
+        String query = "from Film f join Language l where f.id = :filmId";
+        return JpaUtil.execute(em ->
+                em.createQuery(query, Language.class)
+                        .setParameter("filmId", filmId)
+                        .getSingleResult()
+        );
+    }
+
+
 }

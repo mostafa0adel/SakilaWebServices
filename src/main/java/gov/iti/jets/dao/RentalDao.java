@@ -17,6 +17,7 @@ public class RentalDao {
     public Rental save(Dtos.RentalDto dto) {
         return JpaUtil.executeInTransaction(em -> {
             Rental entity = toEntity(dto);
+            entity.setId(null);
             entity.setInventory(findInventory(em, dto.getInventoryId()));
             entity.setCustomer(findCustomer(em, dto.getCustomerId()));
             entity.setStaff(findStaff(em, dto.getStaffId()));

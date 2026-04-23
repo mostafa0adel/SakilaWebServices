@@ -3,6 +3,7 @@ package gov.iti.jets.service;
 import gov.iti.jets.dao.PaymentDao;
 import gov.iti.jets.dto.Dtos;
 import gov.iti.jets.mapper.EntityMapper;
+import lombok.Getter;
 
 import java.util.List;
 import java.util.Optional;
@@ -11,6 +12,8 @@ public class PaymentService implements CrudService<Dtos.PaymentDto, Integer> {
 
     private final PaymentDao dao;
     private final EntityMapper mapper;
+    @Getter
+    private static final PaymentService instance = new PaymentService();
 
     public PaymentService() {
         this.dao = new PaymentDao();
@@ -23,8 +26,10 @@ public class PaymentService implements CrudService<Dtos.PaymentDto, Integer> {
     }
 
     @Override
-    public Dtos.PaymentDto update(Integer id, Dtos.PaymentDto dto) {
-        dto.setId(id);
+    public Dtos.PaymentDto update(Dtos.PaymentDto dto) {
+        if (dto.getId() == null || dao.findById(dto.getId()).isEmpty() ) {
+            return null;
+        }
         return mapper.toDto(dao.update(dto));
     }
 

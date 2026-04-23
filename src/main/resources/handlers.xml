@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<handler-chains xmlns="https://jakarta.ee/xml/ns/jakartaee"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                    https://jakarta.ee/xml/ns/jakartaee/jakartaee_9.xsd">
+
+    <handler-chain>
+        <handler>
+            <handler-name>AuditLogHandler</handler-name>
+            <handler-class>gov.iti.jets.handler.AuditLogHandler</handler-class>
+        </handler>
+    </handler-chain>
+<!--        <handler-chain>-->
+<!--            <handler>-->
+<!--                <handler-name>WSSecurityHandler</handler-name>-->
+<!--                <handler-class>gov.iti.jets.handler.WSSecurityHandler</handler-class>-->
+<!--            </handler>-->
+<!--        </handler-chain>-->
+
+</handler-chains>

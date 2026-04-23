@@ -12,6 +12,7 @@ public class ActorDao {
     public Actor save(Dtos.ActorDto actorDto) {
         return JpaUtil.executeInTransaction(em -> {
             Actor entity = toEntity(actorDto);
+            entity.setId(null);
             em.persist(entity);
             return entity;
         });
@@ -34,8 +35,16 @@ public class ActorDao {
     }
 
     public Optional<Actor> findById(Integer id) {
+        System.out.println("Finding Actor with ID: " + id);
         return JpaUtil.execute(em ->
                 Optional.ofNullable(em.find(Actor.class, id))
+        );
+    }
+    public  Optional<Actor> findByName(String name) {
+        return JpaUtil.execute(em ->
+                Optional.ofNullable(em.createQuery("select e from Actor e where e.firstName = :name or e.lastName = :name", Actor.class)
+                        .setParameter("name", name)
+                        .getSingleResult())
         );
     }
 

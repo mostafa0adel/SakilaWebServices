@@ -3,6 +3,8 @@ package gov.iti.jets.service;
 import gov.iti.jets.dao.FilmDao;
 import gov.iti.jets.dto.Dtos;
 import gov.iti.jets.mapper.EntityMapper;
+import gov.iti.jets.model.Language;
+import lombok.Getter;
 
 import java.util.List;
 import java.util.Optional;
@@ -11,6 +13,8 @@ public class FilmService implements CrudService<Dtos.FilmDto, Integer> {
 
     private final FilmDao dao;
     private final EntityMapper mapper;
+    @Getter
+    private static final FilmService instance = new FilmService();
 
     public FilmService() {
         this.dao = new FilmDao();
@@ -23,8 +27,10 @@ public class FilmService implements CrudService<Dtos.FilmDto, Integer> {
     }
 
     @Override
-    public Dtos.FilmDto update(Integer id, Dtos.FilmDto dto) {
-        dto.setId(id);
+    public Dtos.FilmDto update(Dtos.FilmDto dto) {
+        if (dto.getId() == null || dao.findById(dto.getId()).isEmpty() ) {
+            return null;
+        }
         return mapper.toDto(dao.update(dto));
     }
 
@@ -46,4 +52,14 @@ public class FilmService implements CrudService<Dtos.FilmDto, Integer> {
         dao.deleteById(id);
         return true;
     }
+    public List<Dtos.ActorDto> getActorsByFilmId(Integer filmId) {
+        return dao.findActors(filmId).stream().map(mapper::toDto).toList();
+    }
+    public List<Dtos.StoreDto> getStoresByFilmId(Integer filmId) {
+        return dao.findStores(filmId).stream().map(mapper::toDto).toList();
+    }
+    public Dtos.LanguageDto getLanguageByFilmId(Integer filmId) {
+        return mapper.toDto(dao.getLanguage(filmId));
+    }
+
 }

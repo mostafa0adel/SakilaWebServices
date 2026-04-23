@@ -16,6 +16,7 @@ public class StoreDao {
     public Store save(Dtos.StoreDto dto) {
         return JpaUtil.executeInTransaction(em -> {
             Store entity = toEntity(dto);
+            entity.setId(null);
             entity.setManagerStaff(findManagerStaff(em, dto.getManagerStaffId()));
             entity.setAddress(findAddress(em, dto.getAddressId()));
             em.persist(entity);

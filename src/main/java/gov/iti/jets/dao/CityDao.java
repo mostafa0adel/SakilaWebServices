@@ -14,6 +14,7 @@ public class CityDao {
     public City save(Dtos.CityDto dto) {
         return JpaUtil.executeInTransaction(em -> {
             City entity = toEntity(dto);
+            entity.setId(null);
             Country country = em.find(Country.class, dto.getCountryId());
             if (country == null) {
                 throw new BadRequestException("Country with id " + dto.getCountryId() + " not found");
@@ -55,6 +56,14 @@ public class CityDao {
     public List<City> findAll() {
         return JpaUtil.execute(em ->
                 em.createQuery("select e from City e", City.class)
+                        .getResultList()
+        );
+    }
+
+    public List<City> findByName(String name) {
+        return JpaUtil.execute(em ->
+                em.createQuery("select e from City e where lower(e.name) = lower(:name)", City.class)
+                        .setParameter("name", name)
                         .getResultList()
         );
     }

@@ -3,6 +3,7 @@ package gov.iti.jets.service;
 import gov.iti.jets.dao.CustomerDao;
 import gov.iti.jets.dto.Dtos;
 import gov.iti.jets.mapper.EntityMapper;
+import lombok.Getter;
 
 import java.util.List;
 import java.util.Optional;
@@ -11,6 +12,8 @@ public class CustomerService implements CrudService<Dtos.CustomerDto, Integer> {
 
     private final CustomerDao dao;
     private final EntityMapper mapper;
+    @Getter
+    private static final CustomerService instance = new CustomerService();
 
     public CustomerService() {
         this.dao = new CustomerDao();
@@ -23,8 +26,10 @@ public class CustomerService implements CrudService<Dtos.CustomerDto, Integer> {
     }
 
     @Override
-    public Dtos.CustomerDto update(Integer id, Dtos.CustomerDto dto) {
-        dto.setId(id);
+    public Dtos.CustomerDto update(Dtos.CustomerDto dto) {
+        if (dto.getId() == null || dao.findById(dto.getId()).isEmpty() ) {
+            return null;
+        }
         return mapper.toDto(dao.update(dto));
     }
 
@@ -46,4 +51,17 @@ public class CustomerService implements CrudService<Dtos.CustomerDto, Integer> {
         dao.deleteById(id);
         return true;
     }
+    public List<Dtos.RentalDto> getRentalsByCustomerId(Integer customerId) {
+        return dao.findRentals(customerId).stream().map(mapper::toDto).toList();
+    }
+    public List<Dtos.PaymentDto> getPaymentsByCustomerId(Integer customerId) {
+        return dao.findPayments(customerId).stream().map(mapper::toDto).toList();
+    }
+    public Dtos.AddressDto getAddressByCustomerId(Integer customerId) {
+        return mapper.toDto(dao.getAddress(customerId));
+    }
+    public Dtos.StoreDto getStoreByCustomerId(Integer customerId) {
+        return mapper.toDto(dao.getStore(customerId));
+    }
+
 }

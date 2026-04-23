@@ -3,6 +3,7 @@ package gov.iti.jets.service;
 import gov.iti.jets.dao.LanguageDao;
 import gov.iti.jets.dto.Dtos;
 import gov.iti.jets.mapper.EntityMapper;
+import lombok.Getter;
 
 import java.util.List;
 import java.util.Optional;
@@ -11,6 +12,8 @@ public class LanguageService implements CrudService<Dtos.LanguageDto, Integer> {
 
     private final LanguageDao dao;
     private final EntityMapper mapper;
+    @Getter
+    private static final LanguageService instance = new LanguageService();
 
     public LanguageService() {
         this.dao = new LanguageDao();
@@ -23,8 +26,7 @@ public class LanguageService implements CrudService<Dtos.LanguageDto, Integer> {
     }
 
     @Override
-    public Dtos.LanguageDto update(Integer id, Dtos.LanguageDto dto) {
-        dto.setId(id);
+    public Dtos.LanguageDto update(Dtos.LanguageDto dto) {
         return mapper.toDto(dao.update(dto));
     }
 

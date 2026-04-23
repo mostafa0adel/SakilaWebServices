@@ -24,9 +24,10 @@ public class FilmActorService implements CrudService<Dtos.FilmActorDto, FilmActo
     }
 
     @Override
-    public Dtos.FilmActorDto update(FilmActorId id, Dtos.FilmActorDto dto) {
-        dto.setActorId(id.getActorId());
-        dto.setFilmId(id.getFilmId());
+    public Dtos.FilmActorDto update(Dtos.FilmActorDto dto) {
+//        if (dto.getFilmId() == null || dao.findById(dto.getFilmId()).isEmpty() ) {
+//            return null;
+//        }
         return mapper.toDto(dao.update(dto));
     }
 

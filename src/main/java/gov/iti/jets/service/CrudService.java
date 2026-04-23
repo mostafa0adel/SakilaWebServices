@@ -7,7 +7,7 @@ public interface CrudService<T, ID> {
 
     T create(T dto);
 
-    T update(ID id, T dto);
+    T update(T dto);
 
     Optional<T> findById(ID id);
 

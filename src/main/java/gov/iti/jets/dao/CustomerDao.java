@@ -1,9 +1,7 @@
 package gov.iti.jets.dao;
 
 import gov.iti.jets.dto.Dtos;
-import gov.iti.jets.model.Address;
-import gov.iti.jets.model.Customer;
-import gov.iti.jets.model.Store;
+import gov.iti.jets.model.*;
 import gov.iti.jets.util.JpaUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.ws.rs.BadRequestException;
@@ -16,6 +14,7 @@ public class CustomerDao {
     public Customer save(Dtos.CustomerDto dto) {
         return JpaUtil.executeInTransaction(em -> {
             Customer entity = toEntity(dto);
+            entity.setId(null);
             entity.setStore(findStore(em, dto.getStoreId()));
             entity.setAddress(findAddress(em, dto.getAddressId()));
             em.persist(entity);
@@ -86,4 +85,41 @@ public class CustomerDao {
         }
         return address;
     }
+
+    public List<Payment> findPayments(Integer customerId) {
+        String query = "from Payment p where p.customer.id = :customerId";
+        return JpaUtil.execute(em ->
+                em.createQuery(query, Payment.class)
+                        .setParameter("customerId", customerId)
+                        .getResultList()
+        );
+    }
+
+    public List<Rental> findRentals(Integer customerId) {
+        String query = "from Rental r where r.customer.id = :customerId";
+        return JpaUtil.execute(em ->
+                em.createQuery(query, Rental.class)
+                        .setParameter("customerId", customerId)
+                        .getResultList()
+        );
+    }
+
+    public Address getAddress(Integer customerId) {
+        String query = "from Customer c join c.address a where c.id = :customerId";
+        return JpaUtil.execute(em ->
+                em.createQuery(query, Address.class)
+                        .setParameter("customerId", customerId)
+                        .getSingleResult()
+        );
+    }
+
+    public Store getStore(Integer customerId) {
+        String query = "from Customer c join c.store s where c.id = :customerId";
+        return JpaUtil.execute(em ->
+                em.createQuery(query, Store.class)
+                        .setParameter("customerId", customerId)
+                        .getSingleResult()
+        );
+    }
+
 }

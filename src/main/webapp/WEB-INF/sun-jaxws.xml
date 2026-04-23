@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<endpoints xmlns="http://java.sun.com/xml/ns/jax-ws/ri/runtime" version="2.0">
+
+    <endpoint
+            name="ActorWebService"
+            implementation="gov.iti.jets.soapServices.ActorResource"
+            url-pattern="/actor" />
+
+    <endpoint
+            name="AddressWebService"
+            implementation="gov.iti.jets.soapServices.AddressResource"
+            url-pattern="/address" />
+
+    <endpoint
+            name="CategoryWebService"
+            implementation="gov.iti.jets.soapServices.CategoryResource"
+            url-pattern="/category" />
+
+    <endpoint
+            name="CityWebService"
+            implementation="gov.iti.jets.soapServices.CityResource"
+            url-pattern="/city" />
+
+    <endpoint
+            name="CountryWebService"
+            implementation="gov.iti.jets.soapServices.CountryResource"
+            url-pattern="/country" />
+
+    <endpoint
+            name="CustomerWebService"
+            implementation="gov.iti.jets.soapServices.CustomerResource"
+            url-pattern="/customer" />
+
+    <endpoint
+            name="FilmWebService"
+            implementation="gov.iti.jets.soapServices.FilmResource"
+            url-pattern="/film" />
+
+    <endpoint
+            name="FilmActorWebService"
+            implementation="gov.iti.jets.soapServices.FilmActorResource"
+            url-pattern="/film-actor" />
+
+    <endpoint
+            name="FilmCategoryWebService"
+            implementation="gov.iti.jets.soapServices.FilmCategoryResource"
+            url-pattern="/film-category" />
+
+    <endpoint
+            name="InventoryWebService"
+            implementation="gov.iti.jets.soapServices.InventoryResource"
+            url-pattern="/inventory" />
+
+    <endpoint
+            name="LanguageWebService"
+            implementation="gov.iti.jets.soapServices.LanguageResource"
+            url-pattern="/language" />
+
+    <endpoint
+            name="PaymentWebService"
+            implementation="gov.iti.jets.soapServices.PaymentResource"
+            url-pattern="/payment" />
+
+    <endpoint
+            name="RentalWebService"
+            implementation="gov.iti.jets.soapServices.RentalResource"
+            url-pattern="/rental" />
+
+    <endpoint
+            name="StaffWebService"
+            implementation="gov.iti.jets.soapServices.StaffResource"
+            url-pattern="/staff" />
+
+    <endpoint
+            name="StoreWebService"
+            implementation="gov.iti.jets.soapServices.StoreResource"
+            url-pattern="/store" />
+
+</endpoints>
